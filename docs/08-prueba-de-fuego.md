@@ -38,6 +38,7 @@
 | Finalización explícita | El cierre muestra `<3` y un botón “Enviar encuesta” con estado de envío, error y recibo | Pass | Tras el recibo cambia a “Encuesta enviada” y queda deshabilitado | Codex |
 | Movimiento reducido | Contenido visible y animación mínima | Pass por inspección | Media query global y fallback estático | Codex |
 | Integración remota | Guarda una respuesta y entre tres y cinco contactos antes de confirmar | Pass | Webhook de prueba y producción 200; filas verificadas en ambas hojas | Codex |
+| Publicación Netlify | El sitio abre en la URL pública sin autenticación y carga la portada con sus recursos | Pass | HTTP 200 para HTML y CSS; inspección visual de la portada en producción | Codex |
 
 ## Registro de ejecución
 
@@ -63,6 +64,7 @@
 | 2026-11-19 | 1.3-live | Navegador local + Python + Node | Opción de seguimiento debajo del comentario en 09 | Pass | Orden visual verificado sin scroll en 319 px; 18/18 estáticas y 13/13 de modelo | Codex |
 | 2026-11-19 | 1.3-live | Navegador local + Python + Node | Paleta verde del slide 02 | Pass | `#39FF14` en título, copy, destellos y CTA; 0 acentos `#B9FF59`; 19/19 estáticas y 13/13 de modelo | Codex |
 | 2026-11-19 | 1.3-live | Navegador local + Python + Node | Separación vertical del bloque de identidad en 02 | Pass | Escritorio y 390×844 sin scroll ni overflow; 19/19 estáticas y 13/13 de modelo | Codex |
+| 2026-12-08 | 1.3-live | Netlify producción + navegador + HTTP | Publicación pública de Encuesta Wizard | Pass | 32/32 pruebas; `https://encuesta-wizard.netlify.app` respondió HTTP 200; portada y recursos visibles sin login | Codex |
 
 ## Criterio de salida
 
