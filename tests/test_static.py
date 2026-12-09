@@ -230,17 +230,27 @@ class StaticSiteTests(unittest.TestCase):
 
         self.assertNotIn("preview-info", interface)
 
-    def test_stage_two_keeps_the_workbook_private_and_uses_the_public_webhook(self):
+    def test_stage_two_keeps_the_workbook_private_and_uses_a_same_origin_proxy(self):
         public_text = "\n".join(
             path.read_text(encoding="utf-8", errors="ignore")
             for path in SRC.rglob("*")
             if path.suffix in {".html", ".css", ".js"}
         )
+        integration = (SRC / "js" / "integration.js").read_text(encoding="utf-8")
+        redirects = (SRC / "_redirects").read_text(encoding="utf-8")
         self.assertNotIn("1drv.ms", public_text)
+        self.assertIn('SURVEY_WEBHOOK_URL = "/api/submit"', integration)
+        self.assertNotIn("intelligencewizard.app.n8n.cloud", integration)
         self.assertIn(
             "https://intelligencewizard.app.n8n.cloud/webhook/wizard-encuesta-clientes-v1",
-            public_text,
+            redirects,
         )
+
+    def test_submission_modules_are_cache_busted_after_the_proxy_fix(self):
+        index = (SRC / "index.html").read_text(encoding="utf-8")
+        app = (SRC / "js" / "app.js").read_text(encoding="utf-8")
+        self.assertIn('./js/app.js?v=1.3.2', index)
+        self.assertIn('./integration.js?v=1.3.2', app)
 
 
 if __name__ == "__main__":

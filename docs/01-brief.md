@@ -38,8 +38,8 @@
 - Sistemas existentes: sitio público, instancia n8n de Wizard y libro de Excel en OneDrive.
 - Fuente de verdad: `sessionStorage` mientras se responde; tablas `Respuestas` y `Contactos` después de la confirmación remota.
 - Datos disponibles y calidad: respuestas capturadas por controles validados; el libro contiene registros sintéticos de QA claramente rotulados.
-- Cuentas, código e infraestructura que controlará el cliente: repositorio local y proyecto privado de Sites asociado.
-- Terceros y límites de licencia: hosting Sites y navegador; los activos adjuntos se usan como recursos proporcionados por Wizard.
+- Cuentas, código e infraestructura que controlará el cliente: repositorio, proyecto Netlify, workflow n8n y libro de OneDrive de Wizard.
+- Terceros y límites de licencia: Netlify, n8n, Microsoft 365 y navegador; los activos adjuntos se usan como recursos proporcionados por Wizard.
 
 ## Preguntas abiertas
 
@@ -51,4 +51,4 @@
 
 - Fecha de implementación inicial: 2026-11-18.
 - Aprobado por: [PENDIENTE] revisión del usuario.
-- Versión: 1.3-live.
+- Versión: 1.3.2-live.

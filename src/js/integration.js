@@ -1,7 +1,6 @@
 import { isReferralComplete } from "./model.js";
 
-export const SURVEY_WEBHOOK_URL =
-  "https://intelligencewizard.app.n8n.cloud/webhook/wizard-encuesta-clientes-v1";
+export const SURVEY_WEBHOOK_URL = "/api/submit";
 
 // Excel Online can take several seconds to acknowledge all rows after n8n has
 // already started writing them. Keep enough headroom to receive the final

@@ -40,6 +40,7 @@
 | Integración remota | Guarda una respuesta y entre tres y cinco contactos antes de confirmar | Pass | Webhook de prueba y producción 200; filas verificadas en ambas hojas | Codex |
 | Publicación Netlify | El sitio abre en la URL pública sin autenticación y carga la portada con sus recursos | Pass | HTTP 200 para HTML y CSS; inspección visual de la portada en producción | Codex |
 | Recibo lento de Excel Online | El frontend espera el recibo de n8n sin mostrar un falso error después de que Excel guarda las filas | Pass | Webhook real: HTTP 200 y `{ ok: true, storedContacts: 3 }` en ~14 s; timeout publicado ampliado de 15 s a 60 s | Codex |
+| Confirmación CORS desde Netlify | El navegador recibe el éxito desde su mismo origen aunque n8n conserve el encabezado CORS del dominio anterior | Pass | POST a `https://encuesta-wizard.netlify.app/api/submit`: HTTP 200, `ok=true`, `storedContacts=3`; módulo `v=1.3.2`; consola limpia | Codex |
 
 ## Registro de ejecución
 
@@ -67,10 +68,11 @@
 | 2026-11-19 | 1.3-live | Navegador local + Python + Node | Separación vertical del bloque de identidad en 02 | Pass | Escritorio y 390×844 sin scroll ni overflow; 19/19 estáticas y 13/13 de modelo | Codex |
 | 2026-12-08 | 1.3-live | Netlify producción + navegador + HTTP | Publicación pública de Encuesta Wizard | Pass | 32/32 pruebas; `https://encuesta-wizard.netlify.app` respondió HTTP 200; portada y recursos visibles sin login | Codex |
 | 2026-12-08 | 1.3.1-live | Netlify + n8n producción + Excel Online | Corrección de falso error al confirmar el guardado | Pass | QA sintético `qa_receipt_contract_20261208_a`: HTTP 200, `storedContacts=3`, recibo en ~14 s; 33/33 pruebas; código publicado con timeout de 60 s; consola de portada limpia | Codex |
+| 2026-12-08 | 1.3.2-live | Netlify proxy + n8n producción + Excel Online | Confirmación de envío sin bloqueo CORS | Pass | QA `qa_same_origin_proxy_20261208_c`: HTTP 200, `ok=true`, `storedContacts=3`; 34/34 pruebas; app `v=1.3.2`; consola limpia | Codex |
 
 ## Criterio de salida
 
 - Casos críticos aprobados: sí, para frontend y persistencia remota.
 - Defectos aceptados: ninguno conocido que bloquee uso.
 - Riesgos pendientes: política de privacidad y retención, responsable operativo, deduplicación remota y medición.
-- Versión liberada: 1.3.1-live.
+- Versión liberada: 1.3.2-live.

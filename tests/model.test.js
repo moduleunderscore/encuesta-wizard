@@ -140,7 +140,7 @@ test("future payload includes complete referrals only after group consent", () =
   assert.equal(payload.submissionId, draft.draftId);
 });
 
-test("remote submission posts JSON as a simple CORS request and returns the receipt", async () => {
+test("remote submission posts JSON to the configured route and returns the receipt", async () => {
   const draft = createDraft();
   draft.identity = { name: "Cliente Prueba", company: "Empresa Prueba" };
   const calls = [];

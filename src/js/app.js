@@ -17,7 +17,7 @@ import {
   togglePriority,
   validateScreen,
 } from "./model.js";
-import { submitSurvey } from "./integration.js";
+import { submitSurvey } from "./integration.js?v=1.3.2";
 
 let draft = loadDraft();
 let errors = {};

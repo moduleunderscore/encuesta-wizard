@@ -9,7 +9,7 @@
 | Entrada | Cliente abre la encuesta | Navegador | `startedAt`, `draftId` | Portada y CTA de inicio |
 | Contexto | Se explican duración, propósito y privacidad | Interfaz | `mode=live` | Confianza antes de preguntar |
 | Decisión | Reglas determinísticas validan y adaptan | `model.js` | Calificaciones y selecciones | Ruta normal o mejora primero |
-| Acción | Se guarda el borrador y se envía al terminar | Navegador + n8n | Payload autorizado | Reintento o recibo remoto |
+| Acción | Se guarda el borrador y se envía al terminar | Navegador + proxy Netlify + n8n | Payload autorizado | Reintento o recibo remoto |
 | Persistencia | Se escriben respuesta y contactos | n8n + Excel | Una fila y de tres a cinco filas | Tablas `Respuestas` y `Contactos` |
 | Resultado | Se confirma la recepción | Interfaz | `submittedAt`, `receiptId` | “Encuesta enviada” |
 

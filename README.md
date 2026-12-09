@@ -61,6 +61,6 @@ Las calificaciones no contestadas son `null`. `prepareSubmissionPayload()` solo 
 
 ## Integración
 
-El botón final envía el borrador autorizado a n8n. El workflow valida identidad, escalas, prioridades, consentimiento y entre tres y cinco contactos completos. Solo después de guardar la respuesta y los contactos en Excel devuelve `{ ok: true }`.
+El botón final envía el borrador autorizado a la ruta del mismo origen `/api/submit`. Netlify la reenvía al webhook de n8n; el workflow valida identidad, escalas, prioridades, consentimiento y entre tres y cinco contactos completos. Solo después de guardar la respuesta y los contactos en Excel devuelve `{ ok: true }`.
 
-Las credenciales de Microsoft viven únicamente en n8n. El frontend público contiene la URL del webhook, pero no secretos ni enlaces privados del libro. El `submissionId` se conserva en los reintentos del navegador; la deduplicación remota en Excel sigue siendo una mejora operativa pendiente.
+Las credenciales de Microsoft viven únicamente en n8n. La regla pública de proxy contiene la URL del webhook, pero no secretos ni enlaces privados del libro. La respuesta llega al navegador desde el mismo dominio de la encuesta y no depende del encabezado CORS de n8n. El `submissionId` se conserva en los reintentos; la deduplicación remota en Excel sigue siendo una mejora operativa pendiente.
