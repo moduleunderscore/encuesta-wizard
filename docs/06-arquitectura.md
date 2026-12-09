@@ -36,7 +36,7 @@ Cliente → index/app → modelo y validación → sessionStorage
 ## Confiabilidad
 
 - Idempotencia: `submissionId` estable en el cliente; deduplicación remota pendiente.
-- Reintentos/colas/timeouts: timeout de 15 segundos y reintento manual; no hay cola.
+- Reintentos/colas/timeouts: timeout de 60 segundos y reintento manual; el margen cubre la latencia observada del conector de Excel Online y reduce falsos errores después de una escritura exitosa; no hay cola.
 - Observabilidad: historial de ejecuciones en n8n y registros en Excel; telemetría de frontend pendiente.
 - Recuperación: normalización de borrador y fallback a estado nuevo si JSON es inválido.
 

@@ -33,7 +33,7 @@
 
 ## Operación y medida
 
-- SLA técnico del cliente: timeout de 15 segundos antes de ofrecer reintento; SLA operativo [PENDIENTE].
+- SLA técnico del cliente: timeout de 60 segundos para recibir el recibo final de n8n después de las escrituras en Excel; SLA operativo [PENDIENTE].
 - Métrica: finalización, distribución de respuestas, comentarios accionables y referidos autorizados.
 - Métricas de salud: errores de validación, abandono por pantalla y fallos de recepción.
 - Límite de costo: sitio estático y plan vigente de n8n/OneDrive; costos operativos [PENDIENTE].

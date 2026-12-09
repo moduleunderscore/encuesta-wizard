@@ -42,3 +42,13 @@
 - Razón: mantiene el libro simple, rastreable por `submission_id` y compatible con seguimiento humano.
 - Tradeoff: una falla después de la primera escritura puede dejar una operación parcial; la deduplicación remota es una mejora pendiente.
 - Revisión: al definir retención, responsable operativo y automatización del seguimiento.
+
+## DEC-005 — Esperar el recibo final de Excel Online
+
+- Fecha: 2026-12-08.
+- Estado: aceptada e implementada.
+- Contexto: usuarios recibían un error aunque las filas sí aparecían en Excel. Una prueba real del webhook tardó aproximadamente 14 segundos en devolver `{ ok: true }`, casi igual al límite de 15 segundos del navegador.
+- Decisión: ampliar a 60 segundos la espera del recibo final y conservar el reintento manual solo para una falla real o una espera superior a un minuto.
+- Razón: evita abortar la conexión después de que n8n ya inició o completó las escrituras y reduce el riesgo de reintentos duplicados.
+- Tradeoff: una falla real puede tardar más en hacerse visible; la interfaz mantiene el estado “Enviando…” durante la espera.
+- Revisión: cuando n8n tenga deduplicación remota o una respuesta asíncrona con estado consultable.

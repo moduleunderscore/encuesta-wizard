@@ -35,7 +35,7 @@
 
 ## Aceptación
 
-- Versión entregada: 1.3-live.
+- Versión entregada: 1.3.1-live.
 - Fecha de publicación en Netlify: 2026-12-08.
 - URL pública: `https://encuesta-wizard.netlify.app`.
 - Administración: `https://app.netlify.com/projects/encuesta-wizard`.

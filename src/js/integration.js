@@ -3,6 +3,11 @@ import { isReferralComplete } from "./model.js";
 export const SURVEY_WEBHOOK_URL =
   "https://intelligencewizard.app.n8n.cloud/webhook/wizard-encuesta-clientes-v1";
 
+// Excel Online can take several seconds to acknowledge all rows after n8n has
+// already started writing them. Keep enough headroom to receive the final
+// receipt instead of reporting a false failure and inviting a duplicate retry.
+export const SURVEY_TIMEOUT_MS = 60_000;
+
 export function prepareSubmissionPayload(draft) {
   return {
     ...structuredClone(draft),
@@ -23,7 +28,7 @@ export async function submitSurvey(
   {
     fetchImpl = globalThis.fetch,
     endpoint = SURVEY_WEBHOOK_URL,
-    timeoutMs = 15_000,
+    timeoutMs = SURVEY_TIMEOUT_MS,
   } = {},
 ) {
   if (typeof fetchImpl !== "function") {
@@ -57,7 +62,7 @@ export async function submitSurvey(
     return receipt;
   } catch (error) {
     if (error?.name === "AbortError") {
-      throw new Error("El envío tardó demasiado. Revisa tu conexión e intenta de nuevo.");
+      throw new Error("El guardado tardó más de un minuto. Revisa tu conexión antes de reintentar.");
     }
     throw error;
   } finally {

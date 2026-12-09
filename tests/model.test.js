@@ -1,8 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { prepareSubmissionPayload } from "../src/js/integration.js";
-import { submitSurvey } from "../src/js/integration.js";
+import {
+  prepareSubmissionPayload,
+  submitSurvey,
+  SURVEY_TIMEOUT_MS,
+} from "../src/js/integration.js";
 import {
   createDraft,
   createReferral,
@@ -155,6 +158,10 @@ test("remote submission posts JSON as a simple CORS request and returns the rece
   assert.equal(calls[0].options.headers["Content-Type"], "text/plain;charset=UTF-8");
   assert.equal(JSON.parse(calls[0].options.body).identity.name, "Cliente Prueba");
   assert.equal(receipt.ok, true);
+});
+
+test("remote submission leaves enough time for the Excel Online receipt", () => {
+  assert.equal(SURVEY_TIMEOUT_MS, 60_000);
 });
 
 test("remote submission rejects a false success response", async () => {
